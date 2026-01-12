@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Anki Card Maker",
+  "version": "1.0",
+  "permissions": ["activeTab", "scripting", "storage", "contextMenus"],
+  "host_permissions": [
+    "http://127.0.0.1:8765/*",
+    "http://localhost:8765/*",
+    "https://bkrs.info/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://bkrs.info/*"],
+      "js": ["ui-render.js", "content.js"],
+      "css": ["ui-render.css"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["ui-render.css"],
+      "matches": ["https://bkrs.info/*"]
+    }
+  ]
+}
+
